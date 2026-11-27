@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic &amp; Multilingual Password Auditor - Live Examples</title>
+<meta name="description" content="See how the Arabic and Multilingual Password Auditor scores real-world password habits: Arabic names, Arabizi, Egyptian mobile numbers, Arabic keyboard walks. API on Zyla.">
+<style>
+ body{font-family:-apple-system,'Segoe UI',Roboto,Tahoma,sans-serif;background:#0f1216;color:#e6e9ee;margin:0;line-height:1.55}
+ .wrap{max-width:860px;margin:0 auto;padding:48px 20px 64px}
+ h1{font-size:1.9rem;margin:0 0 8px}
+ .sub{color:#9aa4b2;margin:0 0 28px;font-size:1.05rem}
+ .cta{display:inline-block;background:#2f6fed;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600;margin:6px 8px 34px 0}
+ .cta.alt{background:#1c2330;border:1px solid #344056}
+ .card{background:#171c24;border:1px solid #232b38;border-radius:12px;padding:18px 20px;margin-bottom:18px}
+ .pw{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.25rem;margin-bottom:4px}
+ .note{color:#9aa4b2;font-size:.93rem;margin-bottom:12px}
+ .bar{height:8px;background:#232b38;border-radius:99px;overflow:hidden;margin-bottom:8px}
+ .fill{height:100%;border-radius:99px}
+ .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.92rem;margin-bottom:8px}
+ .status{font-weight:700}
+ .finds{margin:6px 0 0;padding-left:20px;color:#b8c0cc;font-size:.9rem}
+ .foot{margin-top:40px;color:#7c8798;font-size:.88rem;border-top:1px solid #232b38;padding-top:20px}
+ .foot a{color:#8fb3ff}
+ .warn{background:#241a12;border:1px solid #4d3a1e;color:#e8c07a;border-radius:10px;padding:12px 16px;font-size:.92rem;margin-bottom:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>Arabic &amp; Multilingual Password Auditor</h1>
+ <p class="sub">A password-strength API that actually understands Arabic: Arabizi, Arabic-Indic digits (&#1632;&#1633;&#1634;), Egyptian mobile numbers, Arabic keyboard walks and local names - on top of the usual dictionaries, dates and leetspeak.</p>
+ <a class="cta" href="https://zylalabs.com/api-marketplace/other/arabic+and+multilingual+password+auditor+api/15605">Try the API on Zyla</a>
+ <a class="cta alt" href="https://github.com/shetosnet/arabic-password-patterns">Pattern research on GitHub</a>
+ <div class="warn">Never type your real password into a website you do not control. The examples below are computed offline from well-known weak patterns. The API itself never stores or logs passwords.</div>
+ 
+    <div class="card">
+      <div class="pw" dir="auto">P@ssw0rd123</div>
+      <div class="note">Classic leetspeak. The auditor maps @, 0 and 3 back to letters and finds &#x27;password&#x27; in its dictionary.</div>
+      <div class="bar"><div class="fill" style="width:12%;background:#e5484d"></div></div>
+      <div class="meta"><span class="status" style="color:#e5484d">WEAK &middot; 12/100</span>
+      <span>Time to crack: Instant (&lt; 1 second)</span></div>
+      <ul class="finds"><li>Length is below recommended minimum (12+ chars)</li><li>EN Keyboard walks detected: [&#x27;123&#x27;]</li><li>Built on a common password word: &#x27;password&#x27; (substitutions like @ for a don&#x27;t help)</li><li>Contains sequential digits (e.g., 123, 789)</li></ul>
+    </div>
+    <div class="card">
+      <div class="pw" dir="auto">١٢٣٤٥٦٧٨٩</div>
+      <div class="note">Arabic-Indic digits. Normalized to 123456789 before analysis - an exact breach-list match.</div>
+      <div class="bar"><div class="fill" style="width:3%;background:#e5484d"></div></div>
+      <div class="meta"><span class="status" style="color:#e5484d">WEAK &middot; 0/100</span>
+      <span>Time to crack: Instant (&lt; 1 second)</span></div>
+      <ul class="finds"><li>Length is below recommended minimum (12+ chars)</li><li>EN Keyboard walks detected: [&#x27;123456789&#x27;]</li><li>CRITICAL: Exact match found in known breached/common password lists!</li><li>Contains sequential digits (e.g., 123, 789)</li></ul>
+    </div>
+    <div class="card">
+      <div class="pw" dir="auto">محمد12345</div>
+      <div class="note">An Arabic name plus a digit run. Detected in both Arabic and Latin script passes.</div>
+      <div class="bar"><div class="fill" style="width:8%;background:#e5484d"></div></div>
+      <div class="meta"><span class="status" style="color:#e5484d">WEAK &middot; 8/100</span>
+      <span>Time to crack: Instant (&lt; 1 second)</span></div>
+      <ul class="finds"><li>Length is below recommended minimum (12+ chars)</li><li>EN Keyboard walks detected: [&#x27;12345&#x27;]</li><li>AR Keyboard walks detected (1 sequence)</li><li>Contains a common name or local word: &#x27;محمد&#x27;</li></ul>
+    </div>
+    <div class="card">
+      <div class="pw" dir="auto">01012345678</div>
+      <div class="note">An Egyptian mobile number format (01x xxxx xxxx). One of the most common password habits in Egypt.</div>
+      <div class="bar"><div class="fill" style="width:3%;background:#e5484d"></div></div>
+      <div class="meta"><span class="status" style="color:#e5484d">WEAK &middot; 0/100</span>
+      <span>Time to crack: Instant (&lt; 1 second)</span></div>
+      <ul class="finds"><li>Length is below recommended minimum (12+ chars)</li><li>EN Keyboard walks detected: [&#x27;12345678&#x27;]</li><li>Looks like a phone number</li><li>Contains sequential digits (e.g., 123, 789)</li></ul>
+    </div>
+    <div class="card">
+      <div class="pw" dir="auto">m7md_2020</div>
+      <div class="note">Arabizi: an Arabic name typed on an English keyboard, plus a predictable year.</div>
+      <div class="bar"><div class="fill" style="width:52%;background:#f5a524"></div></div>
+      <div class="meta"><span class="status" style="color:#f5a524">MODERATE &middot; 52/100</span>
+      <span>Time to crack: 5 minutes</span></div>
+      <ul class="finds"><li>Length is below recommended minimum (12+ chars)</li><li>Contains a predictable year/date (1950-2029)</li></ul>
+    </div>
+    <div class="card">
+      <div class="pw" dir="auto">صثقفغعهخحجد</div>
+      <div class="note">A walk across the Arabic keyboard home row - the Arabic-layout equivalent of qwerty.</div>
+      <div class="bar"><div class="fill" style="width:52%;background:#f5a524"></div></div>
+      <div class="meta"><span class="status" style="color:#f5a524">MODERATE &middot; 52/100</span>
+      <span>Time to crack: 5 minutes</span></div>
+      <ul class="finds"><li>Length is below recommended minimum (12+ chars)</li><li>AR Keyboard walks detected (1 sequence)</li></ul>
+    </div>
+    <div class="card">
+      <div class="pw" dir="auto">ahmed1990</div>
+      <div class="note">A common name and a birth year. Caught by the names dictionary and date patterns.</div>
+      <div class="bar"><div class="fill" style="width:28%;background:#e5484d"></div></div>
+      <div class="meta"><span class="status" style="color:#e5484d">WEAK &middot; 28/100</span>
+      <span>Time to crack: Instant (&lt; 1 second)</span></div>
+      <ul class="finds"><li>Length is below recommended minimum (12+ chars)</li><li>Contains a common name or local word: &#x27;ahmed&#x27;</li><li>Contains a predictable year/date (1950-2029)</li></ul>
+    </div>
+ <div class="foot">
+  <p>Every score above was produced by the auditor's own engine (offline mode, no breach lookup). Strong example generated by the API's <code>/generate</code> endpoint: <code>Y^AIvN0QGznNs@cx</code> (score 90+).</p>
+  <p>10,000 requests/month for $24.99 on <a href="https://zylalabs.com/api-marketplace/other/arabic+and+multilingual+password+auditor+api/15605">Zyla API Hub</a>. Contact: <a href="mailto:abdallahibrahim@gmail.com">abdallahibrahim@gmail.com</a></p>
+ </div>
+</div>
+</body>
+</html>
